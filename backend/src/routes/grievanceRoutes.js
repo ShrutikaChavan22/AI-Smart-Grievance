@@ -78,7 +78,7 @@ const upload = multer({
 // SUBMIT A GRIEVANCE
 // ==========================================
 
-router.post("/", (req, res) => {
+router.post("/", verifyToken, (req, res) => {
     upload.single("image")(req, res, async (uploadError) => {
 
         if (uploadError) {
@@ -97,20 +97,20 @@ router.post("/", (req, res) => {
 
         try {
             const {
-                user_id,
-                title,
-                description,
-                location,
-                latitude,
-                longitude
-            } = req.body;
+    title,
+    description,
+    location,
+    latitude,
+    longitude
+} = req.body;
+
+const user_id = req.user.id;
 
             // Validate required fields
             if (
-                !user_id ||
-                !title?.trim() ||
-                !description?.trim()
-            ) {
+    !title?.trim() ||
+    !description?.trim()
+) {
                 if (savedFilePath) {
                     fs.unlink(savedFilePath, () => {});
                 }
@@ -340,10 +340,16 @@ router.post("/", (req, res) => {
 // GET GRIEVANCES BY USER
 // ==========================================
 
-router.get("/user/:userId", async (req, res) => {
-    try {
+router.get("/user/:userId", verifyToken, async (req, res) => {    try {
         const { userId } = req.params;
-
+        if (
+    req.user.role !== "admin" &&
+    Number(req.user.id) !== Number(userId)
+) {
+    return res.status(403).json({
+        message: "Access denied. You can only view your own grievances."
+    });
+}
         const result = await pool.query(
             `SELECT
                 id,
@@ -386,7 +392,7 @@ router.get("/user/:userId", async (req, res) => {
 // GET ALL GRIEVANCES FOR ADMIN DASHBOARD
 // ==========================================
 
-router.get("/", async (req, res) => {
+router.get("/", verifyToken, verifyAdmin, async (req, res) => {
     try {
         const result = await pool.query(
             `SELECT
@@ -434,6 +440,80 @@ router.get("/", async (req, res) => {
         return res.status(500).json({
             message:
                 "Failed to fetch all grievances."
+        });
+    }
+});
+
+// ==========================================
+// GET GRIEVANCE IMAGE - OWNER OR ADMIN ONLY
+// ==========================================
+
+router.get("/:id/image", verifyToken, async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        // Find the complaint and its image
+        const result = await pool.query(
+            `SELECT user_id, image_url
+             FROM grievances
+             WHERE id = $1`,
+            [id]
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({
+                message: "Grievance not found."
+            });
+        }
+
+        const grievance = result.rows[0];
+
+        // Only the complaint owner or an admin can view the image
+        if (
+            req.user.role !== "admin" &&
+            Number(req.user.id) !== Number(grievance.user_id)
+        ) {
+            return res.status(403).json({
+                message: "Access denied. You cannot view this image."
+            });
+        }
+
+        if (!grievance.image_url) {
+            return res.status(404).json({
+                message: "No image attached to this grievance."
+            });
+        }
+
+        // Extract only the filename to prevent path traversal
+        const filename = path.basename(grievance.image_url);
+        const imagePath = path.join(uploadDir, filename);
+
+        res.setHeader("Cache-Control", "private, no-store");
+
+        return res.sendFile(imagePath, (error) => {
+            if (error && !res.headersSent) {
+                if (error.code === "ENOENT") {
+                    return res.status(404).json({
+                        message: "Image file not found."
+                    });
+                }
+
+                console.error("Image delivery error:", error.message);
+
+                return res.status(500).json({
+                    message: "Unable to retrieve image."
+                });
+            }
+        });
+
+    } catch (error) {
+        console.error(
+            "Protected image route error:",
+            error.message
+        );
+
+        return res.status(500).json({
+            message: "Failed to retrieve grievance image."
         });
     }
 });

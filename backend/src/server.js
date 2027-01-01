@@ -1,4 +1,3 @@
-const path = require("path");
 const express = require("express");
 const cors = require("cors");
 const grievanceRoutes = require("./routes/grievanceRoutes");
@@ -25,7 +24,6 @@ app.use(cors({
 app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/grievances", grievanceRoutes);
-app.use("/uploads", express.static(path.join(__dirname, "../uploads")));
 
 app.get("/", (req, res) => {
     res.json({
@@ -35,6 +33,34 @@ app.get("/", (req, res) => {
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}`);
-});
+const ensureAuthSchema = async () => {
+    await pool.query(`
+        ALTER TABLE users
+        ADD COLUMN IF NOT EXISTS phone VARCHAR(20)
+    `);
+    await pool.query(`
+        CREATE UNIQUE INDEX IF NOT EXISTS users_phone_unique
+        ON users(phone)
+        WHERE phone IS NOT NULL
+    `);
+    await pool.query(`
+        CREATE TABLE IF NOT EXISTS phone_otp_challenges (
+            user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+            otp_hash VARCHAR(64) NOT NULL,
+            expires_at TIMESTAMP NOT NULL,
+            attempts INTEGER NOT NULL DEFAULT 0,
+            last_sent_at TIMESTAMP NOT NULL
+        )
+    `);
+};
+
+ensureAuthSchema()
+    .then(() => {
+        app.listen(PORT, () => {
+            console.log(`Server running at http://localhost:${PORT}`);
+        });
+    })
+    .catch((error) => {
+        console.error("Database initialization failed:", error.message);
+        process.exit(1);
+    });

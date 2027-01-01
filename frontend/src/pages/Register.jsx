@@ -6,6 +6,7 @@ function Register() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    phone: "",
     password: "",
     confirmPassword: ""
   });
@@ -42,6 +43,7 @@ function Register() {
           body: JSON.stringify({
             name: formData.name,
             email: formData.email,
+            phone: formData.phone,
             password: formData.password
           })
         }
@@ -58,6 +60,7 @@ function Register() {
       setFormData({
         name: "",
         email: "",
+        phone: "",
         password: "",
         confirmPassword: ""
       });
@@ -93,6 +96,18 @@ function Register() {
             placeholder="Enter your email"
             value={formData.email}
             onChange={handleChange}
+            required
+          />
+
+          <label>Phone Number</label>
+          <input
+            type="tel"
+            name="phone"
+            placeholder="Enter your phone number"
+            value={formData.phone}
+            onChange={handleChange}
+            pattern="[0-9+() -]{10,18}"
+            minLength={10}
             required
           />
 

@@ -98,6 +98,8 @@ def predict_priority(title, description):
         "sewage",
         "repair",
         "unsafe",
+        "pathole",
+        "patholes",
         "several days"
     ]
 

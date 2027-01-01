@@ -8,6 +8,7 @@ import {
 } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
+import AuthenticatedImage from "../components/AuthenticatedImage";
 import "./AdminDashboard.css";
 
 const API_URL = "http://localhost:5000";
@@ -1239,59 +1240,56 @@ function exportComplaintsToCSV() {
                         </span>
                       </td>
 
-                      <td>
-                        {item.image_url ? (
-                          <a
-                            href={`${API_URL}${item.image_url}`}
-                            target="_blank"
-                            rel="noreferrer"
-                          >
-                            <img
-                              src={`${API_URL}${item.image_url}`}
-                              alt={`Complaint ${item.id}`}
-                              loading="lazy"
-                              style={{
-                                width: "120px",
-                                maxHeight: "100px",
-                                objectFit: "cover",
-                                borderRadius: "8px",
-                              }}
-                            />
+                      
+<td>
+  {item.image_url ? (
+    <div className="admin-photo-card">
+      <AuthenticatedImage
+        grievanceId={item.id}
+        alt={`Complaint ${item.id}`}
+        className="admin-photo-preview"
+        fullPhotoLinkClassName="admin-photo-view"
+      />
+    </div>
+  ) : (
+    <span className="admin-no-photo">
+      No photo attached
+    </span>
+  )}
+</td>
 
-                            <br />
-                            View Full Photo
-                          </a>
-                        ) : (
-                          <span>No photo attached</span>
-                        )}
-                      </td>
 
-                      <td>
-                        {item.latitude != null &&
-                        item.longitude != null ? (
-                          <>
-                            <p>
-                              <small>
-                                Lat: {item.latitude}
-                                <br />
-                                Long: {item.longitude}
-                              </small>
-                            </p>
+                      
+<td>
+  {item.latitude != null && item.longitude != null ? (
+    <div className="admin-gps-card">
+      <div className="admin-gps-header">
+        <span className="admin-gps-icon">📍</span>
 
-                            <a
-                              href={`https://www.google.com/maps?q=${encodeURIComponent(
-                                `${item.latitude},${item.longitude}`
-                              )}`}
-                              target="_blank"
-                              rel="noreferrer"
-                            >
-                              View on Google Maps
-                            </a>
-                          </>
-                        ) : (
-                          <span>GPS unavailable</span>
-                        )}
-                      </td>
+        <div>
+          <strong>Location captured</strong>
+          <small>GPS coordinates available</small>
+        </div>
+      </div>
+
+      <a
+        className="admin-gps-button"
+        href={`https://www.google.com/maps?q=${encodeURIComponent(
+          `${item.latitude},${item.longitude}`
+        )}`}
+        target="_blank"
+        rel="noreferrer"
+      >
+        <span>View on Google Maps</span>
+        <span>↗</span>
+      </a>
+    </div>
+  ) : (
+    <span className="admin-gps-unavailable">
+      📍 GPS unavailable
+    </span>
+  )}
+</td>
 
                       <td>
                         <span

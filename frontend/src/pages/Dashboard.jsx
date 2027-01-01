@@ -1,5 +1,6 @@
 
 import { useState, useEffect } from "react";
+import AuthenticatedImage from "../components/AuthenticatedImage";
 import "./Dashboard.css";
 
 const API_URL = "http://localhost:5000";
@@ -526,27 +527,21 @@ const filteredGrievances = grievances.filter((item) => {
                       <small>Complaint ID: {item.id}</small>
                       
                       {item.image_url && (
-                        <div>
-                          <p>Attached Photo:</p>
-                          <a
-                            href={`${API_URL}${item.image_url}`}
-                            target="_blank"
-                            rel="noreferrer"
-                          >
-                            <img
-                              src={`${API_URL}${item.image_url}`}
-                              alt="Grievance evidence"
-                              loading="lazy"
-                              style={{
-                                maxWidth: "220px",
-                                maxHeight: "180px",
-                                objectFit: "cover",
-                                borderRadius: "8px"
-                              }}
-                            />
-                          </a>
-                        </div>
-                      )}
+  <div>
+    <p>Attached Photo:</p>
+
+    <AuthenticatedImage
+      grievanceId={item.id}
+      alt="Grievance evidence"
+      style={{
+        maxWidth: "220px",
+        maxHeight: "180px",
+        objectFit: "cover",
+        borderRadius: "8px"
+      }}
+    />
+  </div>
+)}
 
                       {/* Stylish GPS details in grievance history */}
                       {item.latitude != null && item.longitude != null && (

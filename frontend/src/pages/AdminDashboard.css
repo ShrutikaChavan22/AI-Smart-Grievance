@@ -61,24 +61,30 @@
   color: white;
 }
 
+
 .admin-table-wrapper {
   width: 100%;
+  max-width: 100%;
   overflow-x: auto;
-  background: white;
-  border-radius: 10px;
-  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.08);
+  overflow-y: hidden;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 #eaf0ff;
 }
 
 .admin-table-wrapper table {
   width: 100%;
-  min-width: 1250px;
-  border-collapse: collapse;
+  min-width: 1450px;
+  border-collapse: separate;
+  border-spacing: 0;
   table-layout: auto;
 }
 
 .admin-table-wrapper th,
 .admin-table-wrapper td {
-  padding: 16px;
+  padding: 18px 14px;
   border-bottom: 1px solid #e2e8f0;
   text-align: left;
   vertical-align: top;
@@ -88,11 +94,18 @@
   background: #eaf0ff;
   color: #1e3a8a;
   white-space: nowrap;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .admin-table-wrapper td {
   line-height: 1.5;
   overflow-wrap: anywhere;
+  background: #ffffff;
+}
+
+.admin-table-wrapper tbody tr:hover td {
+  background: #f8faff;
 }
 
 .admin-table-wrapper td:nth-child(1) {
@@ -104,21 +117,24 @@
 }
 
 .admin-table-wrapper td:nth-child(3) {
-  min-width: 300px;
-  max-width: 400px;
+  min-width: 260px;
+  max-width: 350px;
 }
 
 .admin-table-wrapper td:nth-child(4) {
-  min-width: 150px;
+  min-width: 140px;
 }
 
 .admin-table-wrapper td:nth-child(5) {
-  min-width: 170px;
+  min-width: 155px;
 }
 
-.admin-table-wrapper td:nth-child(6),
-.admin-table-wrapper td:nth-child(7) {
+.admin-table-wrapper td:nth-child(6) {
   min-width: 125px;
+}
+
+.admin-table-wrapper td:nth-child(7) {
+  min-width: 260px;
 }
 
 .admin-table-wrapper td p {
@@ -131,14 +147,92 @@
 
 .admin-table-wrapper img {
   display: block;
-  width: 130px;
-  max-height: 110px;
+  width: 150px;
+  max-height: 115px;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 10px;
 }
 
 .admin-table-wrapper a {
   color: #1d4ed8;
+  text-decoration: none;
+}
+
+.admin-table-wrapper a:hover {
+  text-decoration: underline;
+}
+
+
+/* Attractive GPS Location Card */
+
+.admin-gps-card {
+  width: 185px;
+  padding: 12px;
+  background: #f5f8ff;
+  border: 1px solid #dbe5ff;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.admin-gps-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-gps-icon {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e0eaff;
+  border-radius: 10px;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.admin-gps-header strong {
+  display: block;
+  color: #1e3a8a;
+  font-size: 13px;
+}
+
+.admin-gps-header small {
+  display: block;
+  color: #64748b;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.admin-gps-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  padding: 10px;
+  background: #2563eb;
+  color: white !important;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.admin-gps-button:hover {
+  background: #1d4ed8;
+}
+
+.admin-gps-unavailable {
+  display: inline-block;
+  padding: 9px 12px;
+  background: #f1f5f9;
+  color: #64748b;
+  border-radius: 8px;
+  font-size: 12px;
 }
 
 .admin-table-wrapper select {
@@ -967,3 +1061,440 @@
   cursor: not-allowed;
   transform: none;
 }
+.admin-gps-button {
+  white-space: nowrap;
+  font-size: 11px;
+  padding: 11px 8px;
+  gap: 5px;
+}
+
+/* Professional Photo Evidence Card */
+
+.admin-photo-card {
+  width: 165px;
+  padding: 10px;
+  background: #f8faff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-photo-link {
+  display: block;
+  width: 100%;
+}
+
+.admin-photo-preview {
+  display: block;
+  width: 100% !important;
+  height: 115px;
+  max-height: none !important;
+  object-fit: cover;
+  border-radius: 9px;
+  transition: transform 0.2s ease;
+}
+
+.admin-photo-link:hover .admin-photo-preview {
+  transform: scale(1.03);
+}
+
+.admin-photo-view {
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 5px;
+  background: #eaf0ff;
+  color: #1d4ed8 !important;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.admin-photo-view:hover {
+  background: #dbeafe;
+}
+
+.admin-no-photo {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+/* Improved grievance table layout */
+
+.admin-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 14px;
+}
+
+.admin-table-wrapper table {
+  width: 100%;
+  min-width: 1300px;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.admin-table-wrapper th,
+.admin-table-wrapper td {
+  padding: 14px 10px;
+  vertical-align: middle;
+  overflow-wrap: break-word;
+}
+
+.admin-table-wrapper th {
+  white-space: normal;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.admin-table-wrapper td {
+  font-size: 13px;
+}
+
+/* Compact column widths */
+.admin-table-wrapper th:nth-child(1),
+.admin-table-wrapper td:nth-child(1) {
+  width: 4%;
+  min-width: 0;
+}
+
+.admin-table-wrapper th:nth-child(2),
+.admin-table-wrapper td:nth-child(2) {
+  width: 10%;
+  min-width: 0;
+}
+
+.admin-table-wrapper th:nth-child(3),
+.admin-table-wrapper td:nth-child(3) {
+  width: 16%;
+  min-width: 0;
+}
+
+.admin-table-wrapper th:nth-child(4),
+.admin-table-wrapper td:nth-child(4) {
+  width: 9%;
+  min-width: 0;
+}
+
+.admin-table-wrapper th:nth-child(5),
+.admin-table-wrapper td:nth-child(5) {
+  width: 10%;
+  min-width: 0;
+}
+
+.admin-table-wrapper th:nth-child(6),
+.admin-table-wrapper td:nth-child(6) {
+  width: 7%;
+  min-width: 0;
+}
+
+.admin-table-wrapper th:nth-child(7),
+.admin-table-wrapper td:nth-child(7) {
+  width: 12%;
+  min-width: 0;
+}
+
+.admin-table-wrapper th:nth-child(8),
+.admin-table-wrapper td:nth-child(8) {
+  width: 15%;
+  min-width: 0;
+}
+
+.admin-table-wrapper th:nth-child(9),
+.admin-table-wrapper td:nth-child(9) {
+  width: 8%;
+  min-width: 0;
+}
+
+.admin-table-wrapper th:nth-child(10),
+.admin-table-wrapper td:nth-child(10) {
+  width: 9%;
+  min-width: 0;
+}
+
+/* Make GPS card fit its column */
+.admin-gps-card {
+  width: 100%;
+  max-width: 185px;
+  box-sizing: border-box;
+}
+
+.admin-gps-button {
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* Photo presentation */
+.admin-table-wrapper img {
+  width: 100%;
+  max-width: 130px;
+  height: 95px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* Mobile and tablet */
+@media (max-width: 768px) {
+  .admin-content {
+    padding: 12px;
+  }
+
+  .admin-table-wrapper {
+    border-radius: 10px;
+  }
+
+  .admin-table-wrapper table {
+    min-width: 1200px;
+  }
+
+  .admin-table-wrapper th,
+  .admin-table-wrapper td {
+    padding: 10px 8px;
+  }
+
+  .admin-gps-card {
+    max-width: 170px;
+  }
+}
+
+/* Final desktop table adjustment */
+@media (min-width: 769px) {
+  .admin-table-wrapper table {
+    min-width: 1150px;
+    table-layout: fixed;
+  }
+
+  .admin-gps-card {
+    max-width: 155px;
+    padding: 10px;
+    gap: 9px;
+  }
+
+  .admin-gps-button {
+    font-size: 11px;
+    padding: 10px 6px;
+  }
+
+  .admin-table-wrapper img {
+    max-width: 110px;
+    height: 85px;
+  }
+
+  .admin-table-wrapper th,
+  .admin-table-wrapper td {
+    padding: 10px 7px;
+  }
+}
+
+/* Prevent grievance table content from overlapping */
+
+@media (min-width: 769px) {
+  .admin-table-wrapper table {
+    min-width: 1450px;
+    table-layout: fixed;
+  }
+
+  .admin-table-wrapper td:nth-child(7) {
+    width: 12%;
+  }
+
+  .admin-table-wrapper td:nth-child(8) {
+    width: 15%;
+  }
+
+  .admin-gps-card {
+    width: 100%;
+    max-width: 185px;
+    box-sizing: border-box;
+  }
+
+  .admin-gps-button {
+    width: 100%;
+    white-space: normal;
+  }
+}
+
+/* IMPROVED ADMIN GRIEVANCE TABLE */
+
+.admin-table-wrapper {
+  scroll-behavior: smooth;
+}
+
+.admin-table-wrapper table {
+  min-width: 1605px;
+  table-layout: fixed;
+}
+
+/* Consistent column widths */
+.admin-table-wrapper th:nth-child(1),
+.admin-table-wrapper td:nth-child(1) {
+  width: 65px;
+}
+
+.admin-table-wrapper th:nth-child(2),
+.admin-table-wrapper td:nth-child(2) {
+  width: 175px;
+}
+
+.admin-table-wrapper th:nth-child(3),
+.admin-table-wrapper td:nth-child(3) {
+  width: 280px;
+}
+
+.admin-table-wrapper th:nth-child(4),
+.admin-table-wrapper td:nth-child(4) {
+  width: 130px;
+}
+
+.admin-table-wrapper th:nth-child(5),
+.admin-table-wrapper td:nth-child(5) {
+  width: 150px;
+}
+
+.admin-table-wrapper th:nth-child(6),
+.admin-table-wrapper td:nth-child(6) {
+  width: 130px;
+}
+
+.admin-table-wrapper th:nth-child(7),
+.admin-table-wrapper td:nth-child(7) {
+  width: 190px;
+}
+
+.admin-table-wrapper th:nth-child(8),
+.admin-table-wrapper td:nth-child(8) {
+  width: 220px;
+}
+
+.admin-table-wrapper th:nth-child(9),
+.admin-table-wrapper td:nth-child(9) {
+  width: 120px;
+}
+
+.admin-table-wrapper th:nth-child(10),
+.admin-table-wrapper td:nth-child(10) {
+  width: 145px;
+}
+
+/* Better header appearance */
+.admin-table-wrapper th {
+  padding: 17px 12px;
+  text-align: left;
+  vertical-align: middle;
+  white-space: normal;
+  line-height: 1.4;
+}
+
+/* Better row alignment */
+.admin-table-wrapper td {
+  padding: 20px 12px;
+  vertical-align: middle;
+}
+
+/* Complaint details readability */
+.admin-table-wrapper td:nth-child(3) {
+  line-height: 1.7;
+}
+
+/* Photo appearance */
+.admin-table-wrapper td:nth-child(7) img {
+  width: 150px;
+  height: 110px;
+  object-fit: cover;
+}
+
+/* GPS card alignment */
+.admin-table-wrapper td:nth-child(8) {
+  vertical-align: middle;
+}
+
+/* Status controls */
+.admin-table-wrapper td:nth-child(9),
+.admin-table-wrapper td:nth-child(10) {
+  vertical-align: middle;
+}
+
+/* Horizontal scrollbar */
+.admin-table-wrapper::-webkit-scrollbar {
+  height: 10px;
+}
+
+.admin-table-wrapper::-webkit-scrollbar-track {
+  background: #eaf0ff;
+  border-radius: 10px;
+}
+
+.admin-table-wrapper::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 10px;
+}
+
+.admin-table-wrapper::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Professional status badge and update dropdown */
+.admin-table-wrapper .admin-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 95px;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.admin-table-wrapper .status-submitted {
+  background: #fff4d6;
+  color: #946200;
+  border: 1px solid #f5d98b;
+}
+
+.admin-table-wrapper .status-in_progress {
+  background: #e8f1ff;
+  color: #2457a6;
+  border: 1px solid #bfd5ff;
+}
+
+.admin-table-wrapper .status-resolved {
+  background: #e5f7eb;
+  color: #18743b;
+  border: 1px solid #b8e5c7;
+}
+
+.admin-table-wrapper td select {
+  width: 100%;
+  max-width: 145px;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-table-wrapper td select:hover {
+  border-color: #64748b;
+}
+
+.admin-table-wrapper td select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
